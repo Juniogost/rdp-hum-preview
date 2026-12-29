@@ -4,12 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Reserva do Parque · quadra 11 · teste 3D</title>
+<title>Reserva do Parque · quadra 11 · teste da planta 3D</title>
 <style>
   :root {
     --ink: #241f1a; --muted: #6b6259; --line: #e6dfd4; --paper: #f7f4ee; --card: #fff;
-    --green: #0f5132; --gold: #a9761b; --earth: #8a6647;
-    --w: 118px; --d: 258px; --h: 26px;
+    --green: #0f5132; --gold: #a9761b;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -20,61 +19,42 @@
   }
   h1, h2, h3 { font-family: ui-serif, Georgia, "Times New Roman", serif; font-weight: 600; letter-spacing: -.01em; }
   .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
-  .badge { display: inline-block; margin: 22px 0 0; padding: 5px 10px; border: 1px solid var(--line);
-           border-radius: 999px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  header.hero { padding: 16px 0 8px; }
-  header.stage-hero { position: absolute; left: 0; right: 0; top: 0; max-width: 900px; margin: 0 auto;
-                      padding: 20px 22px 0; will-change: opacity; }
-  header.hero h1 { font-size: clamp(30px, 7vw, 52px); margin: 0 0 6px; }
-  header.hero .fact { color: var(--muted); margin: 0 0 12px; }
-  header.hero .intro { max-width: 60ch; margin: 0; font-size: clamp(16px, 2.2vw, 19px); }
+  .badge { display: inline-block; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px;
+           font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
 
-  /* ---------- the scroll stage ---------- */
-  .tall { height: 280vh; position: relative; }
-  .stage { position: sticky; top: 0; height: 100vh; padding: 6vh 0 0; overflow: hidden; }
-  .scene { perspective: 1000px; perspective-origin: 50% 50%; display: grid; place-items: center; align-content: center; gap: 6px; width: 100%; height: 100%; padding: 16vh 0 24vh; }
-  .obj { position: relative; width: var(--w); height: var(--d); margin-top: -4vh; transform-style: preserve-3d;
-         transform: rotateX(var(--rx, 62deg)) rotateZ(var(--rz, -28deg)) translateZ(0);
-         transition: transform .05s linear; }
-  .obj::after { /* ground shadow */
-    content: ""; position: absolute; left: -18%; top: 12%; width: 136%; height: 96%;
-    background: radial-gradient(ellipse at 50% 60%, rgba(36,31,26,.30), rgba(36,31,26,0) 68%);
-    transform: translateZ(-4px) rotateX(0deg); filter: blur(6px); pointer-events: none;
-  }
-  .face { position: absolute; inset: 0; margin: auto; }
-  .f-top {
-    width: var(--w); height: var(--d); transform: translateZ(calc(var(--h) / 2));
-    background:
-      repeating-linear-gradient(90deg, rgba(255,255,255,.10) 0 1px, rgba(0,0,0,0) 1px 22px),
-      linear-gradient(160deg, #6f9a5c 0%, #557f47 45%, #3f6636 100%);
-    border: 1px solid rgba(20,40,20,.35); border-radius: 3px;
-    box-shadow: inset 0 0 0 6px rgba(255,255,255,.10);
-  }
-  .f-top::before { /* lot 17 as a lighter parcel on the block */
-    content: ""; position: absolute; inset: 10px; border: 1.5px dashed rgba(255,255,255,.55); border-radius: 2px;
-  }
-  .f-bottom { width: var(--w); height: var(--d); transform: rotateX(180deg) translateZ(calc(var(--h) / 2)); background: #3a2b1d; }
-  .f-front  { width: var(--w); height: var(--h); transform: translateY(calc(var(--d) / 2)) rotateX(-90deg);
-              background: linear-gradient(180deg, #a37c56, #6d4f33); }
-  .f-back   { width: var(--w); height: var(--h); transform: translateY(calc(var(--d) / -2)) rotateX(90deg);
-              background: linear-gradient(180deg, #6d4f33, #4a3522); }
-  .f-left   { width: var(--h); height: var(--d); transform: translateX(calc(var(--w) / -2)) rotateY(90deg);
-              background: linear-gradient(180deg, #96714f, #5f452d); }
-  .f-right  { width: var(--h); height: var(--d); transform: translateX(calc(var(--w) / 2)) rotateY(-90deg);
-              background: linear-gradient(180deg, #8a6746, #573f2a); }
+  /* ---------- palco ---------- */
+  .tall { height: 260vh; position: relative; }
+  .stage { position: sticky; top: 0; height: 100vh; overflow: hidden;
+           display: grid; grid-template-rows: auto 1fr auto auto; padding: 14px 0 0; }
+  .stage-head { padding: 0 20px; max-width: 900px; margin: 0 auto; width: 100%; will-change: opacity; }
+  .stage-head h1 { font-size: clamp(24px, 6.4vw, 40px); margin: 8px 0 2px; }
+  .stage-head p { margin: 0; color: var(--muted); font-size: 14px; }
+  .frame { perspective: 1200px; display: grid; place-items: center; padding: 6px 0; min-height: 0; }
+  .plate { width: min(86vw, 460px); transform-style: preserve-3d; will-change: transform;
+           transform: rotateX(var(--rx, 30deg)) rotateZ(var(--rz, -6deg)) scale(var(--sc, 1));
+           border-radius: 8px; overflow: hidden; background: #f3efe6;
+           box-shadow: 0 26px 50px -18px rgba(36,31,26,.45), 0 2px 0 rgba(255,255,255,.6) inset; }
+  .plate svg { display: block; width: 100%; height: auto; }
 
-  .legend { text-align: center; color: var(--muted); font-size: 12.5px; letter-spacing: .03em; margin: 10px 0 0; }
-
-  .steps { position: absolute; left: 0; right: 0; bottom: 7vh; height: 140px; padding: 0 24px; text-align: center; }
-  .step { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 560px; padding: 0 22px; opacity: 0;
-          transform: translateY(10px); transition: opacity .35s ease, transform .35s ease; }
+  .plate-cap { margin: 10px 20px 0; text-align: center; color: var(--muted); font-size: 11.5px; letter-spacing: .02em; opacity: .85; }
+  .steps { position: relative; height: 118px; padding: 0 22px 10px; text-align: center; }
+  .step { position: absolute; left: 0; right: 0; bottom: 12px; margin: 0 auto; max-width: 560px; padding: 0 20px;
+          opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease; }
   .step.on { opacity: 1; transform: none; }
-  .step .k { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-  .step .v { font-family: ui-serif, Georgia, serif; font-size: clamp(26px, 6vw, 40px); line-height: 1.1; }
-  .step .s { color: var(--muted); font-size: 14.5px; margin-top: 6px; }
-  
+  .step .k { display: block; font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .step .v { font-family: ui-serif, Georgia, serif; font-size: clamp(24px, 5.6vw, 34px); line-height: 1.1; }
+  .step .s { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
 
-  /* ---------- content ---------- */
+  /* planta */
+  .ov-dim { fill: #f7f4ee; opacity: 0; transition: none; }
+  .ov-hl { fill: rgba(47,120,60,.16); stroke: #0f5132; stroke-width: 2.4; }
+  .ov-hl-glow { fill: none; stroke: rgba(15,81,50,.28); stroke-width: 12; filter: url(#blur); }
+  .ov-tag rect { fill: #0f5132; }
+  .ov-tag text { fill: #fff; font: 600 16px ui-sans-serif, system-ui, sans-serif; letter-spacing: .12em; }
+  .ov-tag line { stroke: #0f5132; stroke-width: 2; }
+  .ov-lbl { fill: #0f5132; font: 600 13px ui-sans-serif, system-ui, sans-serif; }
+
+  /* ---------- conteúdo ---------- */
   .band { height: 5px; border-radius: 999px; margin: 0 0 8px;
           background: linear-gradient(90deg, #0f5132 0%, #1f9d63 34%, #e2b13c 68%, #c2410c 100%); }
   section { padding: 40px 0 0; }
@@ -82,12 +62,10 @@
   h2 { font-size: clamp(24px, 4.4vw, 34px); margin: 0 0 18px; }
   .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
   .reveal.in { opacity: 1; transform: none; }
-
   .facts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
   .fact-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
   .fact-card .k { color: var(--muted); font-size: 13px; display: block; margin-bottom: 4px; }
   .fact-card .v { font-family: ui-serif, Georgia, serif; font-size: clamp(22px, 3.4vw, 28px); }
-
   table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line);
           border-radius: 14px; overflow: hidden; }
   caption { caption-side: bottom; text-align: left; color: var(--muted); font-size: 13px; padding-top: 10px; }
@@ -102,12 +80,10 @@
   .lots .n span { font-weight: 400; color: var(--muted); }
   .lots .d { margin: 0; font-size: 14.5px; font-variant-numeric: tabular-nums; }
   .lots .t { margin: 6px 0 0; font-size: 13px; color: var(--gold); }
-
   .strip { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 0 4px; }
   .strip img { height: clamp(170px, 44vw, 280px); width: auto; display: block; border-radius: 12px; }
   .strip button { padding: 0; border: 0; background: none; cursor: zoom-in; scroll-snap-align: start; }
   .hint { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
-
   .map-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
   .map-btn img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); }
   .around { list-style: none; margin: 18px 0 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
@@ -116,15 +92,12 @@
   .p-name { font-weight: 600; }
   .p-kind { grid-column: 1; color: var(--muted); font-size: 13.5px; }
   .p-dist { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--green); font-weight: 600; font-variant-numeric: tabular-nums; }
-
   .callout { margin-top: 34px; background: #fdf6e7; border: 1px solid #eddfc2; border-radius: 14px; padding: 16px 18px; }
   .callout strong { display: block; margin-bottom: 6px; }
   footer { margin: 34px 0 60px; color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--line); padding-top: 16px; }
   footer p { margin: 0 0 8px; }
-
   .only-phone { display: none; }
   @media (max-width: 767px) { table { display: none; } .lots { display: block; } .only-phone { display: block; } }
-  @media (min-width: 768px) { :root { --w: 200px; --d: 438px; --h: 40px; } }
 
   /* lightbox */
   .lb { position: fixed; inset: 0; background: #0c0a09; display: none; z-index: 50; }
@@ -142,38 +115,50 @@
 
 <div class="tall" id="tall">
   <div class="stage">
-    <header class="hero stage-hero" id="hero">
+    <div class="stage-head" id="head">
       <span class="badge">Página de teste</span>
       <h1>Reserva do Parque</h1>
-      <p class="fact">Jardim dos Jacarandás · quadra 11 · Senador Canedo (GO)</p>
-      <p class="intro">Um lote em 3D no centro, e o resto aparecendo conforme você rola. Sem preço e sem reserva: teste, não é oferta.</p>
-    </header>
-    <div class="scene">
-      <div class="obj" id="obj">
-        <div class="face f-bottom"></div>
-        <div class="face f-back"></div>
-        <div class="face f-left"></div>
-        <div class="face f-right"></div>
-        <div class="face f-front"></div>
-        <div class="face f-top"></div>
-      </div>
-      <p class="legend">Lote 17 · 13,06 m de frente · ≈ 28,8 m de fundo</p>
+      <p>Quadra 11 na planta oficial. Role para chegar no lote 17.</p>
     </div>
+    <div class="frame">
+      <div class="plate" id="plate">
+        <svg id="plan" viewBox="0 0 1361 1751" preserveAspectRatio="xMidYMid meet" role="img"
+             aria-label="Planta oficial da quadra 11 do Jardim dos Jacarandás, com o lote 17 destacado na esquina da avenida">
+          <defs>
+            <filter id="blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+            <mask id="spot">
+              <rect x="0" y="0" width="1361" height="1751" fill="#fff"/>
+              <polygon id="spot-hole" points="968,1297 1126,1303 1143,1462 1056,1496" fill="#000"/>
+            </mask>
+          </defs>
+          <image href="planta-q11.jpg" x="0" y="0" width="1361" height="1751" preserveAspectRatio="none"/>
+          <rect class="ov-dim" id="ovdim" x="0" y="0" width="1361" height="1751" mask="url(#spot)"/>
+          <polygon class="ov-hl-glow" points="968,1297 1126,1303 1143,1462 1056,1496"/>
+          <polygon class="ov-hl" points="968,1297 1126,1303 1143,1462 1056,1496"/>
+          <g class="ov-tag">
+            <line x1="1056" y1="1496" x2="1006" y2="1538"/>
+            <rect x="880" y="1538" width="152" height="42" rx="21"/>
+            <text x="956" y="1566" text-anchor="middle">LOTE 17</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <p class="plate-cap" id="pcap">Recorte da quadra 11 na prancha oficial de implantação</p>
     <div class="steps">
       <div class="step" data-step="0">
-        <span class="k">Lote da amostra</span>
-        <span class="v">Lote 17</span>
-        <p class="s">Av. Terezinha Gonçalves, de frente para a avenida.</p>
+        <span class="k">A quadra</span>
+        <span class="v">Quadra 11 · 35 lotes</span>
+        <p class="s">Jardim dos Jacarandás, entre a Rua Jacarandá 1, a Jacarandá 2 e a Av. Terezinha Gonçalves.</p>
       </div>
       <div class="step" data-step="1">
-        <span class="k">Área do cadastro</span>
-        <span class="v">376,38 m²</span>
-        <p class="s">A maior área entre os oito lotes desta amostra.</p>
+        <span class="k">O lote destacado</span>
+        <span class="v">Lote 17 · 376,38 m²</span>
+        <p class="s">Na esquina da Av. Terezinha Gonçalves, entre os lotes 16 e 18.</p>
       </div>
       <div class="step" data-step="2">
-        <span class="k">Medidas</span>
-        <span class="v">13,06 m × ≈ 28,8 m</span>
-        <p class="s">Frente e área vêm da planta; o fundo é conta (área ÷ frente), não medida.</p>
+        <span class="k">Medidas da planta</span>
+        <span class="v">13,06 m de frente</span>
+        <p class="s">Laterais de 18,58 m e 26,77 m, com 18,00 m nos fundos. Área 376,38 m².</p>
       </div>
     </div>
   </div>
@@ -192,6 +177,7 @@
       <div class="fact-card"><span class="k">Menor área da amostra</span><span class="v">250 m²</span></div>
       <div class="fact-card"><span class="k">Acesso</span><span class="v">GO-537</span></div>
     </div>
+    <p class="hint">A planta acima é o recorte da quadra 11 na prancha oficial de implantação do parcelamento, com o destaque no lote 17.</p>
   </section>
 
   <section class="reveal">
@@ -209,13 +195,13 @@
     <p class="eyebrow">Lote a lote</p>
     <h2>Os oito lotes da amostra</h2>
     <table>
-      <caption>Área e frente vêm do cadastro de lotes da planta. Fundo é conta (área ÷ frente), não medida de planta.</caption>
+      <caption>Área e frente vêm do cadastro de lotes da planta. No lote 17 as laterais vêm da própria planta (18,58 m e 26,77 m); nos outros, o fundo é conta (área ÷ frente), não medida de planta.</caption>
       <thead><tr><th scope="col">Lote</th><th scope="col">Rua</th><th scope="col">Área</th><th scope="col">Frente</th><th scope="col">Fundo (calculado)</th><th scope="col">Etiqueta</th></tr></thead>
       <tbody>
         <tr><th scope="row">Lote 03</th><td>Rua Jacarandá 2</td><td class="num">250,2 m²</td><td class="num">11,12 m</td><td class="num">≈ 22,5 m</td><td>Padrão da quadra</td></tr>
         <tr><th scope="row">Lote 06</th><td>Rua Jacarandá 2</td><td class="num">250,2 m²</td><td class="num">11,12 m</td><td class="num">≈ 22,5 m</td><td>Padrão da quadra</td></tr>
         <tr><th scope="row">Lote 09</th><td>Rua Jacarandá 2</td><td class="num">250,2 m²</td><td class="num">11,12 m</td><td class="num">≈ 22,5 m</td><td>Padrão da quadra</td></tr>
-        <tr><th scope="row">Lote 17</th><td>Av. Terezinha Gonçalves</td><td class="num">376,38 m²</td><td class="num">13,06 m</td><td class="num">≈ 28,8 m</td><td>Frente para a avenida</td></tr>
+        <tr><th scope="row">Lote 17</th><td>Av. Terezinha Gonçalves</td><td class="num">376,38 m²</td><td class="num">13,06 m</td><td class="num">26,77 m (planta)</td><td>Frente para a avenida</td></tr>
         <tr><th scope="row">Lote 25</th><td>Rua Jacarandá 1</td><td class="num">250 m²</td><td class="num">11,2 m</td><td class="num">≈ 22,3 m</td><td>Padrão da quadra</td></tr>
         <tr><th scope="row">Lote 28</th><td>Rua Jacarandá 1</td><td class="num">254,21 m²</td><td class="num">10,08 m</td><td class="num">≈ 25,2 m</td><td>Padrão da quadra</td></tr>
         <tr><th scope="row">Lote 32</th><td>Rua Jacarandá 1</td><td class="num">280,44 m²</td><td class="num">10 m</td><td class="num">≈ 28 m</td><td>Acima da média da quadra</td></tr>
@@ -226,13 +212,13 @@
       <li><p class="n">Lote 03 <span>Rua Jacarandá 2</span></p><p class="d">250,2 m² · frente 11,12 m · fundo ≈ 22,5 m</p><p class="t">Padrão da quadra</p></li>
       <li><p class="n">Lote 06 <span>Rua Jacarandá 2</span></p><p class="d">250,2 m² · frente 11,12 m · fundo ≈ 22,5 m</p><p class="t">Padrão da quadra</p></li>
       <li><p class="n">Lote 09 <span>Rua Jacarandá 2</span></p><p class="d">250,2 m² · frente 11,12 m · fundo ≈ 22,5 m</p><p class="t">Padrão da quadra</p></li>
-      <li><p class="n">Lote 17 <span>Av. Terezinha Gonçalves</span></p><p class="d">376,38 m² · frente 13,06 m · fundo ≈ 28,8 m</p><p class="t">Frente para a avenida</p></li>
+      <li><p class="n">Lote 17 <span>Av. Terezinha Gonçalves</span></p><p class="d">376,38 m² · frente 13,06 m · fundo 26,77 m (planta)</p><p class="t">Frente para a avenida</p></li>
       <li><p class="n">Lote 25 <span>Rua Jacarandá 1</span></p><p class="d">250 m² · frente 11,2 m · fundo ≈ 22,3 m</p><p class="t">Padrão da quadra</p></li>
       <li><p class="n">Lote 28 <span>Rua Jacarandá 1</span></p><p class="d">254,21 m² · frente 10,08 m · fundo ≈ 25,2 m</p><p class="t">Padrão da quadra</p></li>
       <li><p class="n">Lote 32 <span>Rua Jacarandá 1</span></p><p class="d">280,44 m² · frente 10 m · fundo ≈ 28 m</p><p class="t">Acima da média da quadra</p></li>
       <li><p class="n">Lote 35 <span>Rua Luismar Martins</span></p><p class="d">250 m² · frente 18,2 m · fundo ≈ 13,7 m</p><p class="t">Frente larga: 18,2 m</p></li>
     </ul>
-    <p class="hint only-phone">Área e frente vêm do cadastro de lotes da planta. Fundo é conta (área ÷ frente), não medida de planta.</p>
+    <p class="hint only-phone">Área e frente vêm do cadastro de lotes da planta. No lote 17 as laterais vêm da própria planta (18,58 m e 26,77 m); nos outros, o fundo é conta (área ÷ frente).</p>
   </section>
 
   <section class="reveal">
@@ -257,8 +243,8 @@
   </div>
 
   <footer>
-    <p>Teste de 29/12/2026: um lote em 3D com o conteúdo aparecendo na rolagem. Dados do cadastro de lotes e das coordenadas do mapa; nenhum preço, nenhuma disponibilidade.</p>
-    <p>Fotos e mapa: material oficial do Grupo NB (apresentação 2026).</p>
+    <p>Teste de 29/12/2026: a quadra 11 na planta oficial, com o lote 17 destacado e a leitura guiada pela rolagem. Sem preço, sem disponibilidade.</p>
+    <p>Planta: prancha oficial de implantação do parcelamento (recorte da quadra 11). Fotos e mapa: material oficial do Grupo NB (apresentação 2026).</p>
   </footer>
 </div>
 
@@ -270,39 +256,50 @@
 
 <script>
 (function () {
-  var tall = document.getElementById('tall'), obj = document.getElementById('obj');
+  var tall = document.getElementById('tall');
+  var plate = document.getElementById('plate');
+  var plan = document.getElementById('plan');
+  var ovdim = document.getElementById('ovdim');
   var steps = [].slice.call(document.querySelectorAll('.step'));
   var ticking = false, lastStep = -1;
+
+  var BASE = [0, 0, 1361, 1751];
+  var TGT = [897, 1190, 326, 420];   // recorte no lote 17 (mesma proporção do viewBox)
+  var ease = function (t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
 
   function progress() {
     var r = tall.getBoundingClientRect();
     var total = r.height - window.innerHeight;
     if (total <= 0) return 0;
-    return Math.min(1, Math.max(0, -r.top / total));
+    return clamp(-r.top / total, 0, 1);
   }
 
   function paint() {
     ticking = false;
     var p = progress();
-    var hero = document.getElementById('hero');
-    if (hero) hero.style.opacity = String(Math.max(0, 1 - p * 3.2));
-    var rx = 64 - 30 * p;
-    var rz = -30 + 16 * p;
-    obj.style.setProperty('--rx', rx.toFixed(2) + 'deg');
-    obj.style.setProperty('--rz', rz.toFixed(2) + 'deg');
-    var step = p < 0.34 ? 0 : (p < 0.67 ? 1 : 2);
+    var head = document.getElementById('head');
+    if (head) head.style.opacity = String(clamp(1 - p * 3.4, 0, 1));
+
+    var z = ease(clamp((p - 0.26) / 0.74, 0, 1));      // 0 = quadra inteira, 1 = lote 17
+    var vb = BASE.map(function (v, i) { return v + (TGT[i] - v) * z; });
+    plan.setAttribute('viewBox', vb.map(function (v) { return v.toFixed(1); }).join(' '));
+
+    var tilt = 1 - ease(clamp(p / 0.55, 0, 1));
+    plate.style.setProperty('--rx', (26 * tilt).toFixed(2) + 'deg');
+    plate.style.setProperty('--rz', (-2.5 * tilt).toFixed(2) + 'deg');
+    plate.style.setProperty('--sc', '1');
+    ovdim.style.opacity = (0.62 * clamp((p - 0.22) / 0.3, 0, 1)).toFixed(3);
+
+    var step = p < 0.34 ? 0 : (p < 0.7 ? 1 : 2);
     if (step !== lastStep) {
       steps.forEach(function (s, i) { s.classList.toggle('on', i === step); });
       lastStep = step;
     }
   }
 
-  function onScroll() {
-    if (!ticking) { ticking = true; requestAnimationFrame(paint); }
-  }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+  window.addEventListener('resize', function () { if (!ticking) { ticking = true; requestAnimationFrame(paint); } });
   paint();
 
   if ('IntersectionObserver' in window) {
@@ -314,7 +311,6 @@
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
 
-  // photo viewer
   var lb = document.getElementById('lb'), view = document.getElementById('lb-view');
   var img = document.getElementById('lb-img'), cap = document.getElementById('lb-cap');
   function center() { view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2; view.scrollTop = (view.scrollHeight - view.clientHeight) / 2; }
