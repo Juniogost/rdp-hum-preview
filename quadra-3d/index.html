@@ -30,7 +30,7 @@
   .stage-head h1 { font-size: clamp(24px, 6.4vw, 40px); margin: 8px 0 2px; }
   .stage-head p { margin: 0; color: var(--muted); font-size: 14px; }
   .frame { perspective: 1200px; display: grid; place-items: center; padding: 6px 0; min-height: 0; }
-  .plate { width: min(86vw, 460px); transform-style: preserve-3d; will-change: transform;
+  .plate { width: min(86vw, 460px, calc((100vh - 310px) * 0.779)); transform-style: preserve-3d; will-change: transform;
            transform: rotateX(var(--rx, 30deg)) rotateZ(var(--rz, -6deg)) scale(var(--sc, 1));
            border-radius: 8px; overflow: hidden; background: #f3efe6;
            box-shadow: 0 26px 50px -18px rgba(36,31,26,.45), 0 2px 0 rgba(255,255,255,.6) inset; }
@@ -47,8 +47,8 @@
 
   /* planta */
   .ov-dim { fill: #f7f4ee; opacity: 0; transition: none; }
-  .ov-hl { fill: rgba(47,120,60,.16); stroke: #0f5132; stroke-width: 2.4; }
-  .ov-hl-glow { fill: none; stroke: rgba(15,81,50,.28); stroke-width: 12; filter: url(#blur); }
+  .ov-hl { fill: rgba(47,120,60,.16); stroke: #0f5132; stroke-width: 3; }
+  .ov-hl-glow { fill: none; stroke: rgba(15,81,50,.28); stroke-width: 14; filter: url(#blur); }
   .ov-tag rect { fill: #0f5132; }
   .ov-tag text { fill: #fff; font: 600 16px ui-sans-serif, system-ui, sans-serif; letter-spacing: .12em; }
   .ov-tag line { stroke: #0f5132; stroke-width: 2; }
@@ -122,23 +122,23 @@
     </div>
     <div class="frame">
       <div class="plate" id="plate">
-        <svg id="plan" viewBox="0 0 1361 1751" preserveAspectRatio="xMidYMid meet" role="img"
+        <svg id="plan" viewBox="0 0 1700 2182" preserveAspectRatio="xMidYMid meet" role="img"
              aria-label="Planta oficial da quadra 11 do Jardim dos Jacarandás, com o lote 17 destacado na esquina da avenida">
           <defs>
             <filter id="blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
             <mask id="spot">
-              <rect x="0" y="0" width="1361" height="1751" fill="#fff"/>
-              <polygon id="spot-hole" points="968,1297 1126,1303 1143,1462 1056,1496" fill="#000"/>
+              <rect x="0" y="0" width="1700" height="2182" fill="#fff"/>
+              <polygon id="spot-hole" points="1527.5,1785 1648.3,1953.6 1622.8,2025.1 1564,2032.2 1461.3,2023.7 1372,1897.6" fill="#000"/>
             </mask>
           </defs>
-          <image href="planta-q11.jpg" x="0" y="0" width="1361" height="1751" preserveAspectRatio="none"/>
-          <rect class="ov-dim" id="ovdim" x="0" y="0" width="1361" height="1751" mask="url(#spot)"/>
-          <polygon class="ov-hl-glow" points="968,1297 1126,1303 1143,1462 1056,1496"/>
-          <polygon class="ov-hl" points="968,1297 1126,1303 1143,1462 1056,1496"/>
+          <image href="quadra11.jpg" x="0" y="0" width="1700" height="2182" preserveAspectRatio="none"/>
+          <rect class="ov-dim" id="ovdim" x="0" y="0" width="1700" height="2182" mask="url(#spot)"/>
+          <polygon class="ov-hl-glow" points="1527.5,1785 1648.3,1953.6 1622.8,2025.1 1564,2032.2 1461.3,2023.7 1372,1897.6"/>
+          <polygon class="ov-hl" points="1527.5,1785 1648.3,1953.6 1622.8,2025.1 1564,2032.2 1461.3,2023.7 1372,1897.6"/>
           <g class="ov-tag">
-            <line x1="1056" y1="1496" x2="1006" y2="1538"/>
-            <rect x="880" y="1538" width="152" height="42" rx="21"/>
-            <text x="956" y="1566" text-anchor="middle">LOTE 17</text>
+            <line x1="1510" y1="2030" x2="1510" y2="2058"/>
+            <rect x="1415" y="2058" width="190" height="46" rx="23"/>
+            <text x="1510" y="2088" text-anchor="middle">LOTE 17</text>
           </g>
         </svg>
       </div>
@@ -156,9 +156,9 @@
         <p class="s">Na esquina da Av. Terezinha Gonçalves, entre os lotes 16 e 18.</p>
       </div>
       <div class="step" data-step="2">
-        <span class="k">Medidas da planta</span>
+        <span class="k">Medidas do lote</span>
         <span class="v">13,06 m de frente</span>
-        <p class="s">Laterais de 18,58 m e 26,77 m, com 18,00 m nos fundos. Área 376,38 m².</p>
+        <p class="s">Área de 376,38 m². As duas medidas vêm do cadastro de lotes da planta.</p>
       </div>
     </div>
   </div>
@@ -195,13 +195,13 @@
     <p class="eyebrow">Lote a lote</p>
     <h2>Os oito lotes da amostra</h2>
     <table>
-      <caption>Área e frente vêm do cadastro de lotes da planta. No lote 17 as laterais vêm da própria planta (18,58 m e 26,77 m); nos outros, o fundo é conta (área ÷ frente), não medida de planta.</caption>
+      <caption>Área e frente vêm do cadastro de lotes da planta. O fundo é conta (área ÷ frente), não medida de planta. No lote 17, de esquina e com forma irregular, o fundo não se aplica.</caption>
       <thead><tr><th scope="col">Lote</th><th scope="col">Rua</th><th scope="col">Área</th><th scope="col">Frente</th><th scope="col">Fundo (calculado)</th><th scope="col">Etiqueta</th></tr></thead>
       <tbody>
         <tr><th scope="row">Lote 03</th><td>Rua Jacarandá 2</td><td class="num">250,2 m²</td><td class="num">11,12 m</td><td class="num">≈ 22,5 m</td><td>Padrão da quadra</td></tr>
         <tr><th scope="row">Lote 06</th><td>Rua Jacarandá 2</td><td class="num">250,2 m²</td><td class="num">11,12 m</td><td class="num">≈ 22,5 m</td><td>Padrão da quadra</td></tr>
         <tr><th scope="row">Lote 09</th><td>Rua Jacarandá 2</td><td class="num">250,2 m²</td><td class="num">11,12 m</td><td class="num">≈ 22,5 m</td><td>Padrão da quadra</td></tr>
-        <tr><th scope="row">Lote 17</th><td>Av. Terezinha Gonçalves</td><td class="num">376,38 m²</td><td class="num">13,06 m</td><td class="num">26,77 m (planta)</td><td>Frente para a avenida</td></tr>
+        <tr><th scope="row">Lote 17</th><td>Av. Terezinha Gonçalves</td><td class="num">376,38 m²</td><td class="num">13,06 m</td><td class="num">—</td><td>Frente para a avenida</td></tr>
         <tr><th scope="row">Lote 25</th><td>Rua Jacarandá 1</td><td class="num">250 m²</td><td class="num">11,2 m</td><td class="num">≈ 22,3 m</td><td>Padrão da quadra</td></tr>
         <tr><th scope="row">Lote 28</th><td>Rua Jacarandá 1</td><td class="num">254,21 m²</td><td class="num">10,08 m</td><td class="num">≈ 25,2 m</td><td>Padrão da quadra</td></tr>
         <tr><th scope="row">Lote 32</th><td>Rua Jacarandá 1</td><td class="num">280,44 m²</td><td class="num">10 m</td><td class="num">≈ 28 m</td><td>Acima da média da quadra</td></tr>
@@ -212,13 +212,13 @@
       <li><p class="n">Lote 03 <span>Rua Jacarandá 2</span></p><p class="d">250,2 m² · frente 11,12 m · fundo ≈ 22,5 m</p><p class="t">Padrão da quadra</p></li>
       <li><p class="n">Lote 06 <span>Rua Jacarandá 2</span></p><p class="d">250,2 m² · frente 11,12 m · fundo ≈ 22,5 m</p><p class="t">Padrão da quadra</p></li>
       <li><p class="n">Lote 09 <span>Rua Jacarandá 2</span></p><p class="d">250,2 m² · frente 11,12 m · fundo ≈ 22,5 m</p><p class="t">Padrão da quadra</p></li>
-      <li><p class="n">Lote 17 <span>Av. Terezinha Gonçalves</span></p><p class="d">376,38 m² · frente 13,06 m · fundo 26,77 m (planta)</p><p class="t">Frente para a avenida</p></li>
+      <li><p class="n">Lote 17 <span>Av. Terezinha Gonçalves</span></p><p class="d">376,38 m² · frente 13,06 m</p><p class="t">Frente para a avenida</p></li>
       <li><p class="n">Lote 25 <span>Rua Jacarandá 1</span></p><p class="d">250 m² · frente 11,2 m · fundo ≈ 22,3 m</p><p class="t">Padrão da quadra</p></li>
       <li><p class="n">Lote 28 <span>Rua Jacarandá 1</span></p><p class="d">254,21 m² · frente 10,08 m · fundo ≈ 25,2 m</p><p class="t">Padrão da quadra</p></li>
       <li><p class="n">Lote 32 <span>Rua Jacarandá 1</span></p><p class="d">280,44 m² · frente 10 m · fundo ≈ 28 m</p><p class="t">Acima da média da quadra</p></li>
       <li><p class="n">Lote 35 <span>Rua Luismar Martins</span></p><p class="d">250 m² · frente 18,2 m · fundo ≈ 13,7 m</p><p class="t">Frente larga: 18,2 m</p></li>
     </ul>
-    <p class="hint only-phone">Área e frente vêm do cadastro de lotes da planta. No lote 17 as laterais vêm da própria planta (18,58 m e 26,77 m); nos outros, o fundo é conta (área ÷ frente).</p>
+    <p class="hint only-phone">Área e frente vêm do cadastro de lotes da planta. O fundo é conta (área ÷ frente), não medida de planta. No lote 17, de esquina, o fundo não se aplica.</p>
   </section>
 
   <section class="reveal">
@@ -263,8 +263,8 @@
   var steps = [].slice.call(document.querySelectorAll('.step'));
   var ticking = false, lastStep = -1;
 
-  var BASE = [0, 0, 1361, 1751];
-  var TGT = [897, 1190, 326, 420];   // recorte no lote 17 (mesma proporção do viewBox)
+  var BASE = [0, 0, 1700, 2182];
+  var TGT = [1345, 1699, 330, 424];   // recorte no lote 17 (mesma proporção do viewBox)
   var ease = function (t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
 
